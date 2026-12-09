@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "qravate/product-info",
+	"title": "QRavate product information",
+	"category": "woocommerce",
+	"icon": "screenoptions",
+	"description": "The product's e-label link and GS1 QR code, from QRavate.",
+	"keywords": [ "qr", "gs1", "e-label", "wine" ],
+	"textdomain": "qravate",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"display": { "type": "string", "enum": [ "elabel", "qr_elabel" ], "default": "elabel" }
+	},
+	"supports": { "html": false, "spacing": { "margin": true, "padding": true }, "typography": { "fontSize": true } },
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

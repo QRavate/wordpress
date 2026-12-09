@@ -1,0 +1,86 @@
+# Development store: WordPress + WooCommerce + MariaDB, plugin mounted from this folder.
+# Starts on demand (restart: "no"): docker compose up -d, then bin/dev-setup.sh; docker compose down when done.
+# QRavate runs next to it (its own stack, port 8710 of the host). The browser and the WordPress server both reach it at
+# localhost:8710: inside the WordPress container, a relay (qravate-relay) forwards that port to the host.
+services:
+  db:
+    image: mariadb:11
+    restart: "no"
+    command: --performance-schema=OFF --innodb-buffer-pool-size=32M --innodb-log-buffer-size=8M --max-connections=30
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db:/var/lib/mysql
+    mem_limit: 256m
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: "no"
+    depends_on: [db]
+    # Apache listens on the same port as the browser, so that WordPress's own loopback requests (WP-Cron, Action
+    # Scheduler) reach it at its site address.
+    command: >
+      sh -c "sed -i 's/\\b80\\b/8720/' /etc/apache2/ports.conf /etc/apache2/sites-enabled/000-default.conf && exec docker-entrypoint.sh apache2-foreground"
+    ports:
+      - "8720:8720"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      # The store's address: .test never exists on the Internet, but QRavate accepts it as a product page (unlike
+      # localhost). Browsers map it to 127.0.0.1 (Playwright: --host-resolver-rules; by hand: /etc/hosts).
+      - "boutique.test:127.0.0.1"
+    environment: &wp-env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'QRAVATE_BASE_URL', 'http://localhost:8710' );
+        define( 'WP_DEBUG_LOG', true );
+        define( 'WP_DEBUG_DISPLAY', false );
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+    volumes:
+      - wp:/var/www/html
+      - .:/var/www/html/wp-content/plugins/qravate
+    mem_limit: 384m
+
+  # Forwards localhost:8710 of the WordPress container to QRavate on the host.
+  qravate-relay:
+    image: alpine/socat
+    restart: "no"
+    network_mode: "service:wordpress"
+    depends_on: [wordpress]
+    command: tcp-listen:8710,fork,reuseaddr tcp-connect:host.docker.internal:8710
+    mem_limit: 32m
+
+  # WP-CLI shares the WordPress container's network (relay to QRavate on localhost:8710) and configuration: otherwise its
+  # calls would go to the production address.
+  cli:
+    image: wordpress:cli-php8.3
+    restart: "no"
+    profiles: ["cli"]
+    user: "33:33"
+    depends_on: [wordpress]
+    network_mode: "service:wordpress"
+    environment: *wp-env
+    volumes:
+      - wp:/var/www/html
+      - .:/var/www/html/wp-content/plugins/qravate
+    mem_limit: 640m
+
+  # Lint and unit tests: docker compose run --rm tools composer lint|test
+  tools:
+    image: composer:2
+    restart: "no"
+    profiles: ["tools"]
+    working_dir: /app
+    volumes:
+      - .:/app
+    mem_limit: 512m
+
+volumes:
+  db:
+  wp:

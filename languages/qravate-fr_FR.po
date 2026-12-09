@@ -1,0 +1,411 @@
+# Copyright (C) 2026 QRavate
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: French\n"
+"Last-Translator: QRavate\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-09 14:00+0100\n"
+"POT-Creation-Date: 2026-12-09T13:07:14+00:00\n"
+"Project-Id-Version: QRavate – GS1 QR Codes & Wine E-labels 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/qravate\n"
+"X-Domain: qravate\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: qravate.php:3
+msgid "QRavate – GS1 QR Codes & Wine E-labels"
+msgstr "QRavate – QR codes GS1 et e-étiquettes de vin"
+
+#. Plugin URI of the plugin
+#: qravate.php:4
+msgid "https://www.qravate.com/integrations/woocommerce"
+msgstr "https://www.qravate.com/integrations/woocommerce"
+
+#. Description of the plugin
+#: qravate.php:5
+msgid "A GS1 Digital Link QR code for every WooCommerce product with a GTIN, created from your catalogue, and wine e-labels on your product pages."
+msgstr "Un QR code GS1 Digital Link pour chaque produit WooCommerce qui a un GTIN, créé depuis votre catalogue, et l’e-étiquette du vin sur vos fiches produit."
+
+#. Author of the plugin
+#: qravate.php:9
+#: includes/admin/class-product-ui.php:95
+#: includes/admin/class-settings.php:33
+msgid "QRavate"
+msgstr "QRavate"
+
+#. Author URI of the plugin
+#: qravate.php:10
+msgid "https://www.qravate.com"
+msgstr "https://www.qravate.com"
+
+#: includes/admin/class-actions.php:52
+#: includes/admin/class-actions.php:96
+#: includes/admin/class-actions.php:141
+#: includes/class-sync.php:91
+msgid "You are not allowed to do this."
+msgstr "Vous n’avez pas les droits pour faire cela."
+
+#: includes/admin/class-actions.php:151
+msgid "The QR code of this product is not available yet."
+msgstr "Le QR code de ce produit n’est pas encore disponible."
+
+#: includes/admin/class-actions.php:170
+msgid "Your store is connected to QRavate."
+msgstr "Votre boutique est connectée à QRavate."
+
+#: includes/admin/class-actions.php:171
+msgid "Your store is disconnected. Your catalogue and QR codes stay in QRavate, and printed QR codes keep working."
+msgstr "Votre boutique est déconnectée. Votre catalogue et vos QR codes restent dans QRavate, et les QR codes imprimés continuent de fonctionner."
+
+#: includes/admin/class-actions.php:172
+msgid "Sync resumes at this address."
+msgstr "La synchronisation reprend à cette adresse."
+
+#: includes/admin/class-actions.php:173
+msgid "This copy of the site is no longer connected. The original store is not affected."
+msgstr "Cette copie du site n’est plus connectée. La boutique d’origine n’est pas touchée."
+
+#: includes/admin/class-actions.php:191
+msgid "QRavate: your store was disconnected from its workspace. Sync is stopped."
+msgstr "QRavate : votre boutique a été déconnectée de son espace de travail. La synchronisation est arrêtée."
+
+#: includes/admin/class-actions.php:193
+#: includes/admin/class-settings.php:92
+msgid "Connect again"
+msgstr "Reconnecter"
+
+#: includes/admin/class-actions.php:205
+msgid "QRavate: the address of this site changed, sync is paused."
+msgstr "QRavate : l’adresse de ce site a changé, la synchronisation est en pause."
+
+#. translators: 1: address the store was connected from, 2: current address.
+#: includes/admin/class-actions.php:211
+#, php-format
+msgid "The store was connected from %1$s; this site is %2$s. If this is a copy (staging, test), disconnect it here: the original store keeps syncing."
+msgstr "La boutique a été connectée depuis %1$s ; ce site est %2$s. S’il s’agit d’une copie (préproduction, test), déconnectez-la ici : la boutique d’origine continue de se synchroniser."
+
+#: includes/admin/class-actions.php:222
+msgid "Same store, new address: resume sync"
+msgstr "Même boutique, nouvelle adresse : reprendre la synchronisation"
+
+#: includes/admin/class-actions.php:223
+msgid "This is a copy: disconnect it here"
+msgstr "C’est une copie : la déconnecter ici"
+
+#: includes/admin/class-product-ui.php:43
+#: includes/admin/class-product-ui.php:47
+msgid "GS1 QR"
+msgstr "QR GS1"
+
+#. translators: 1: variations with an active QR code, 2: variations synced.
+#: includes/admin/class-product-ui.php:77
+#, php-format
+msgid "%1$d / %2$d variations"
+msgstr "%1$d / %2$d variations"
+
+#: includes/admin/class-product-ui.php:85
+msgid "No GTIN"
+msgstr "Sans GTIN"
+
+#: includes/admin/class-product-ui.php:111
+msgid "Each variation with a GTIN gets its own QR code: see the Variations tab."
+msgstr "Chaque variation qui a un GTIN reçoit son propre QR code : voir l’onglet Variations."
+
+#: includes/admin/class-product-ui.php:144
+msgid "Fill in the “GTIN, UPC, EAN, or ISBN” field (Inventory tab) to get a GS1 QR code."
+msgstr "Remplissez le champ « GTIN, UPC, EAN ou ISBN » (onglet Inventaire) pour obtenir un QR code GS1."
+
+#: includes/admin/class-product-ui.php:146
+msgid "Sent to QRavate when you update the product."
+msgstr "Envoyé à QRavate quand vous mettez le produit à jour."
+
+#: includes/admin/class-product-ui.php:148
+msgid "Connect the store to QRavate"
+msgstr "Connecter la boutique à QRavate"
+
+#: includes/admin/class-product-ui.php:159
+msgid "GS1 QR code of the product"
+msgstr "QR code GS1 du produit"
+
+#: includes/admin/class-product-ui.php:181
+msgid "Download (SVG)"
+msgstr "Télécharger (SVG)"
+
+#: includes/admin/class-product-ui.php:186
+msgid "E-label"
+msgstr "E-étiquette"
+
+#: includes/admin/class-product-ui.php:190
+msgid "Manage in QRavate"
+msgstr "Gérer dans QRavate"
+
+#: includes/admin/class-settings.php:34
+msgid "A GS1 Digital Link QR code for every product with a GTIN, and the wine e-label on your product pages."
+msgstr "Un QR code GS1 Digital Link pour chaque produit qui a un GTIN, et l’e-étiquette du vin sur vos fiches produit."
+
+#: includes/admin/class-settings.php:46
+msgid "On the product page"
+msgstr "Sur la fiche produit"
+
+#: includes/admin/class-settings.php:50
+msgid "Link to the e-label, when the product has one"
+msgstr "Lien vers l’e-étiquette, quand le produit en a une"
+
+#: includes/admin/class-settings.php:51
+#: blocks/product-info/index.js:23
+msgid "QR code and link to the e-label"
+msgstr "QR code et lien vers l’e-étiquette"
+
+#: includes/admin/class-settings.php:52
+msgid "Nothing (use the QRavate block in your theme instead)"
+msgstr "Rien (utilisez plutôt le bloc QRavate dans votre thème)"
+
+#: includes/admin/class-settings.php:54
+msgid "With a block theme, add the “QRavate product information” block to the single product template."
+msgstr "Avec un thème en blocs, ajoutez le bloc « Informations produit QRavate » au modèle Produit."
+
+#: includes/admin/class-settings.php:57
+msgid "Position (classic themes)"
+msgstr "Emplacement (thèmes classiques)"
+
+#: includes/admin/class-settings.php:61
+msgid "After the SKU and categories"
+msgstr "Après l’UGS et les catégories"
+
+#: includes/admin/class-settings.php:62
+msgid "After the short description"
+msgstr "Après la description courte"
+
+#: includes/admin/class-settings.php:75
+#: blocks/product-info/index.js:17
+msgid "Display"
+msgstr "Affichage"
+
+#: includes/admin/class-settings.php:88
+msgid "Sync is paused: see the notice above."
+msgstr "La synchronisation est en pause : voir le message ci-dessus."
+
+#: includes/admin/class-settings.php:91
+msgid "Connect your store to your QRavate account: you sign in to QRavate (or create a free account) and choose the workspace. No key to copy, and nothing else than your products leaves your store."
+msgstr "Connectez votre boutique à votre compte QRavate : vous vous connectez à QRavate (ou créez un compte gratuit) et choisissez l’espace de travail. Aucune clé à copier, et rien d’autre que vos produits ne quitte votre boutique."
+
+#: includes/admin/class-settings.php:92
+msgid "Connect to QRavate"
+msgstr "Connecter à QRavate"
+
+#. translators: 1: workspace name, 2: plan name.
+#: includes/admin/class-settings.php:101
+#, php-format
+msgid "Connected to the workspace %1$s (plan %2$s)."
+msgstr "Connectée à l’espace de travail %1$s (plan %2$s)."
+
+#. translators: 1: products with a QR code, 2: plan limit, 3: products waiting.
+#: includes/admin/class-settings.php:111
+#, php-format
+msgid "Products with a GS1 QR code: %1$s of %2$s in your plan. Waiting: %3$s."
+msgstr "Produits avec un QR code GS1 : %1$s sur %2$s dans votre plan. En attente : %3$s."
+
+#: includes/admin/class-settings.php:125
+#, php-format
+msgid "Your plan’s limit is reached: %s product is waiting for its QR code."
+msgid_plural "Your plan’s limit is reached: %s products are waiting for their QR code."
+msgstr[0] "Limite de votre plan atteinte : %s produit attend son QR code."
+msgstr[1] "Limite de votre plan atteinte : %s produits attendent leur QR code."
+
+#: includes/admin/class-settings.php:130
+msgid "See the plans"
+msgstr "Voir les plans"
+
+#. translators: %s: number of products and variations with a GTIN.
+#: includes/admin/class-settings.php:139
+#, php-format
+msgid "%s product or variation with a GTIN in your store."
+msgid_plural "%s products and variations with a GTIN in your store."
+msgstr[0] "%s produit ou variation avec un GTIN dans votre boutique."
+msgstr[1] "%s produits et variations avec un GTIN dans votre boutique."
+
+#: includes/admin/class-settings.php:146
+msgid "Sync my catalogue"
+msgstr "Synchroniser mon catalogue"
+
+#: includes/admin/class-settings.php:146
+msgid "Sync the whole catalogue again"
+msgstr "Resynchroniser tout le catalogue"
+
+#: includes/admin/class-settings.php:153
+msgid "Manage links and e-labels in QRavate"
+msgstr "Gérer les liens et les e-étiquettes dans QRavate"
+
+#: includes/admin/class-settings.php:155
+msgid "Disconnect the store"
+msgstr "Déconnecter la boutique"
+
+#. translators: 1: products processed, 2: products with a GTIN.
+#: includes/admin/class-settings.php:204
+#, php-format
+msgid "Syncing… %1$d of %2$d"
+msgstr "Synchronisation… %1$d sur %2$d"
+
+#. translators: 1: products with a QR code, 2: products waiting, 3: errors.
+#: includes/admin/class-settings.php:206
+#, php-format
+msgid "Done: %1$d with a QR code, %2$d waiting, %3$d with an error."
+msgstr "Terminé : %1$d avec un QR code, %2$d en attente, %3$d en erreur."
+
+#. translators: %s: error message.
+#: includes/admin/class-settings.php:208
+#, php-format
+msgid "The sync stopped: %s You can start it again, it resumes where it stopped."
+msgstr "La synchronisation s’est arrêtée : %s Vous pouvez la relancer, elle reprend où elle s’est arrêtée."
+
+#: includes/class-api-client.php:63
+msgid "The store is not connected to QRavate."
+msgstr "La boutique n’est pas connectée à QRavate."
+
+#: includes/class-api-client.php:88
+msgid "The connection to QRavate has expired. Connect the store again."
+msgstr "La connexion à QRavate a expiré. Reconnectez la boutique."
+
+#. translators: %d: HTTP status code.
+#: includes/class-api-client.php:136
+#, php-format
+msgid "QRavate answered with an unexpected error (%d)."
+msgstr "QRavate a répondu par une erreur inattendue (%d)."
+
+#: includes/class-oauth.php:45
+msgid "Your site’s admin must use HTTPS to connect to QRavate (an address starting with https://). Enable HTTPS with your host, then try again."
+msgstr "L’administration de votre site doit être en HTTPS pour se connecter à QRavate (une adresse qui commence par https://). Activez le HTTPS chez votre hébergeur, puis réessayez."
+
+#: includes/class-oauth.php:69
+msgid "QRavate could not register this store. Try again in a few minutes."
+msgstr "QRavate n’a pas pu enregistrer cette boutique. Réessayez dans quelques minutes."
+
+#: includes/class-oauth.php:138
+msgid "This connection request has expired. Start again from the QRavate settings."
+msgstr "Cette demande de connexion a expiré. Recommencez depuis les réglages QRavate."
+
+#: includes/class-oauth.php:142
+msgid "The connection was cancelled in QRavate."
+msgstr "La connexion a été annulée dans QRavate."
+
+#: includes/class-oauth.php:147
+msgid "QRavate did not return an authorization code."
+msgstr "QRavate n’a pas renvoyé de code d’autorisation."
+
+#: includes/class-oauth.php:259
+msgid "QRavate refused the connection. Connect the store again."
+msgstr "QRavate a refusé la connexion. Reconnectez la boutique."
+
+#: includes/class-plugin.php:54
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-plugin.php:67
+msgid "QRavate syncs your WooCommerce catalogue: activate WooCommerce (9.2 or later) to use it."
+msgstr "QRavate synchronise votre catalogue WooCommerce : activez WooCommerce (9.2 ou plus) pour l’utiliser."
+
+#: includes/class-product-meta.php:96
+msgid "QR code active"
+msgstr "QR code actif"
+
+#: includes/class-product-meta.php:97
+msgid "Paused in QRavate"
+msgstr "En pause dans QRavate"
+
+#: includes/class-product-meta.php:98
+msgid "Inactive (plan)"
+msgstr "Inactif (plan)"
+
+#: includes/class-product-meta.php:99
+msgid "Deleted in QRavate"
+msgstr "Supprimé dans QRavate"
+
+#: includes/class-product-meta.php:100
+msgid "Blocked"
+msgstr "Bloqué"
+
+#: includes/class-product-meta.php:101
+msgid "Waiting: plan limit reached"
+msgstr "En attente : limite du plan atteinte"
+
+#: includes/class-product-meta.php:102
+msgid "Waiting: QR code being created"
+msgstr "En attente : QR code en cours de création"
+
+#: includes/class-product-meta.php:103
+msgid "Error"
+msgstr "Erreur"
+
+#: includes/class-product-meta.php:104
+msgid "Invalid GTIN"
+msgstr "GTIN invalide"
+
+#: includes/class-product-meta.php:106
+msgid "Not synced"
+msgstr "Non synchronisé"
+
+#: includes/class-sync.php:69
+#: includes/class-sync.php:131
+msgid "The GTIN field does not hold a valid GTIN: check its length and check digit."
+msgstr "Le champ GTIN ne contient pas un GTIN valide : vérifiez sa longueur et sa clé de contrôle."
+
+#: includes/frontend/class-display.php:107
+msgid "QR code of the product"
+msgstr "QR code du produit"
+
+#. translators: %s: variation name, e.g. "Red wine – 2022".
+#: includes/frontend/class-display.php:113
+#, php-format
+msgid "Ingredients and nutrition (e-label): %s"
+msgstr "Ingrédients et nutrition (e-étiquette) : %s"
+
+#: includes/frontend/class-display.php:115
+msgid "Ingredients and nutrition (e-label)"
+msgstr "Ingrédients et nutrition (e-étiquette)"
+
+#: blocks/product-info/index.js:19
+msgid "Show"
+msgstr "Afficher"
+
+#: blocks/product-info/index.js:22
+msgid "Link to the e-label"
+msgstr "Lien vers l’e-étiquette"
+
+#: blocks/product-info/index.js:33
+msgid "QRavate: the e-label link and QR code of the product appear here."
+msgstr "QRavate : le lien de l’e-étiquette et le QR code du produit s’affichent ici."
+
+#: blocks/product-info/block.json
+msgctxt "block title"
+msgid "QRavate product information"
+msgstr "Informations produit QRavate"
+
+#: blocks/product-info/block.json
+msgctxt "block description"
+msgid "The product's e-label link and GS1 QR code, from QRavate."
+msgstr "Le lien de l’e-étiquette et le QR code GS1 du produit, depuis QRavate."
+
+#: blocks/product-info/block.json
+msgctxt "block keyword"
+msgid "qr"
+msgstr "qr"
+
+#: blocks/product-info/block.json
+msgctxt "block keyword"
+msgid "gs1"
+msgstr "gs1"
+
+#: blocks/product-info/block.json
+msgctxt "block keyword"
+msgid "e-label"
+msgstr "e-étiquette"
+
+#: blocks/product-info/block.json
+msgctxt "block keyword"
+msgid "wine"
+msgstr "vin"
