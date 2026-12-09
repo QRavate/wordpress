@@ -1,0 +1,68 @@
+=== QRavate – GS1 QR Codes & Wine E-labels ===
+Contributors: qravate
+Tags: woocommerce, gs1, qr code, e-label, wine
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A GS1 Digital Link QR code for every WooCommerce product with a GTIN, and the wine e-label on your product pages.
+
+== Description ==
+
+Your catalogue is already in WooCommerce, with its barcodes. QRavate uses them: every product and variation with a GTIN gets its **GS1 Digital Link QR code**, with no spreadsheet and no typing, and your product pages show the link to the product's **e-label** (ingredients and nutrition).
+
+* **The GTIN you already have**: the “GTIN, UPC, EAN, or ISBN” field of WooCommerce (9.2 and later), on products and variations. Nothing more to type.
+* **Synced when you save**: a new or updated product is sent to QRavate in the background.
+* **Links you change without reprinting**: in QRavate, choose where each QR code leads (product page, e-label, instructions, by language). The printed code never changes.
+* **Download the QR code** of each product (SVG) for your labels and packaging, from the product page in your admin.
+* **The e-label on your store**: a link on the product page, or the “QRavate product information” block in block themes.
+* **Open to every QRavate plan, Free included**: the plan only sets the number of products with a GS1 QR code.
+
+QRavate is the reference: deleting a product in WooCommerce changes nothing in QRavate, and printed QR codes keep working. Uninstalling the plugin stops the sync, nothing else.
+
+= Copies of your site =
+
+If the site's address changes (staging copy, migration), sync pauses and the plugin asks whether this is the same store or a copy. A copy is disconnected locally, without affecting the real store.
+
+== External services ==
+
+This plugin connects your store to **QRavate** (https://www.qravate.com), the service that creates and hosts the QR codes and e-labels. It is required: without it the plugin does nothing.
+
+* **When**: when you connect the store (once), when you sync the catalogue from the settings, when you create or update a product that has a GTIN, once a day to read back the statuses of your QR codes, and when a QR code image is needed in the admin.
+* **What is sent**: for each product or variation with a GTIN, its GTIN, its name, the address of its main image and the address of its product page. When connecting: the address of your site and of its admin page (to come back after signing in). With every call: the language of your admin, and the versions of the plugin, WordPress and WooCommerce.
+* **What is never sent**: no customer, order, visitor or payment data.
+* **Where**: to www.qravate.com, hosted on Cloudflare's network.
+
+QRavate's terms of service: https://www.qravate.com/en/legal/terms — privacy policy: https://www.qravate.com/en/legal/privacy
+
+== Installation ==
+
+1. Install and activate the plugin, with WooCommerce 9.2 or later.
+2. Open **WooCommerce › Settings › Integration › QRavate** and click **Connect to QRavate**.
+3. Sign in to QRavate (or create a free account) and choose the workspace: the first sync starts by itself.
+
+== Frequently Asked Questions ==
+
+= Is the plugin free? =
+
+Yes. It connects to every QRavate plan, Free included. The plan sets the number of products with a GS1 QR code; beyond it, products wait in your QRavate catalogue and the plugin tells you.
+
+= Which products are synced? =
+
+Published products and variations that have a valid GTIN. Variable products are synced variation by variation: each variation with its own GTIN is a separate product for GS1.
+
+= If I change a product's address, does the QR code change? =
+
+No. The product page address is the default link when the QR code is created; after that, you choose in QRavate where each link leads.
+
+= Does it work without WooCommerce? =
+
+Not yet: this version syncs a WooCommerce catalogue. A block for WordPress sites without a store is planned.
+
+== Changelog ==
+
+= 0.1.0 =
+* First version: connection, catalogue sync, product statuses and QR download, e-label on the product page.

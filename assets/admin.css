@@ -1,0 +1,9 @@
+.qravate-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 4px 16px 16px; max-width: 720px; margin: 12px 0 24px; }
+.qravate-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #a7aaad; margin-right: 6px; vertical-align: middle; }
+.qravate-dot.is-active { background: #00a32a; }
+.qravate-dot.is-waiting { background: #dba617; }
+.qravate-dot.is-error { background: #d63638; }
+.qravate-progress { width: 100%; max-width: 480px; height: 12px; }
+.qravate-quota { background: #fcf9e8; border-left: 4px solid #dba617; padding: 8px 12px; }
+.qravate-product-box img { max-width: 140px; height: auto; display: block; margin: 8px 0; }
+.qravate-product-box .description { word-break: break-all; }
