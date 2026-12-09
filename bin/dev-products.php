@@ -30,7 +30,11 @@ $qravate_parent->set_name( 'Saint-Joseph' );
 $qravate_parent->set_attributes( array( $qravate_attribute ) );
 $qravate_parent->set_status( 'publish' );
 $qravate_parent_id = $qravate_parent->save();
-foreach ( array( '2021' => array( '22', '5901234123457' ), '2022' => array( '24', '9780201379624' ) ) as $qravate_vintage => $qravate_row ) {
+$qravate_vintages = array(
+	'2021' => array( '22', '5901234123457' ),
+	'2022' => array( '24', '9780201379624' ),
+);
+foreach ( $qravate_vintages as $qravate_vintage => $qravate_row ) {
 	$qravate_variation = new WC_Product_Variation();
 	$qravate_variation->set_parent_id( $qravate_parent_id );
 	$qravate_variation->set_attributes( array( sanitize_title( 'Millésime' ) => (string) $qravate_vintage ) );
