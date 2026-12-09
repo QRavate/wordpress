@@ -30,7 +30,7 @@ $qravate_parent->set_name( 'Saint-Joseph' );
 $qravate_parent->set_attributes( array( $qravate_attribute ) );
 $qravate_parent->set_status( 'publish' );
 $qravate_parent_id = $qravate_parent->save();
-$qravate_vintages = array(
+$qravate_vintages  = array(
 	'2021' => array( '22', '5901234123457' ),
 	'2022' => array( '24', '9780201379624' ),
 );
