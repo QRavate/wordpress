@@ -7,3 +7,6 @@
 .qravate-quota { background: #fcf9e8; border-left: 4px solid #dba617; padding: 8px 12px; }
 .qravate-product-box img { max-width: 140px; height: auto; display: block; margin: 8px 0; }
 .qravate-product-box .description { word-break: break-all; }
+/* Products list: WooCommerce gives each of its columns a width (fixed table layout); without one, ours collapses. */
+.wp-list-table .column-qravate { width: 11em; }
+.wp-list-table td.column-qravate { white-space: normal; }
