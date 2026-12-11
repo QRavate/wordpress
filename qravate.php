@@ -3,7 +3,7 @@
  * Plugin Name:       QRavate – GS1 QR Codes & Wine E-labels
  * Plugin URI:        https://www.qravate.com/integrations/woocommerce
  * Description:       A GS1 Digital Link QR code for every WooCommerce product with a GTIN, created from your catalogue, and wine e-labels on your product pages.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            QRavate
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QRAVATE_VERSION', '0.1.0' );
+define( 'QRAVATE_VERSION', '0.1.1' );
 define( 'QRAVATE_FILE', __FILE__ );
 define( 'QRAVATE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'QRAVATE_URL', plugin_dir_url( __FILE__ ) );

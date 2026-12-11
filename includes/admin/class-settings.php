@@ -51,7 +51,7 @@ class Settings extends \WC_Integration {
 					'qr_elabel' => __( 'QR code and link to the e-label', 'qravate' ),
 					'none'      => __( 'Nothing (use the QRavate block in your theme instead)', 'qravate' ),
 				),
-				'description' => __( 'With a block theme, add the “QRavate product information” block to the single product template.', 'qravate' ),
+				'description' => __( 'With a block theme too, the information shows on its own. To choose where it appears, add the “QRavate product information” block to the single product template.', 'qravate' ),
 			),
 			'position' => array(
 				'title'   => __( 'Position (classic themes)', 'qravate' ),

@@ -166,8 +166,8 @@ msgid "Nothing (use the QRavate block in your theme instead)"
 msgstr "Rien (utilisez plutôt le bloc QRavate dans votre thème)"
 
 #: includes/admin/class-settings.php:54
-msgid "With a block theme, add the “QRavate product information” block to the single product template."
-msgstr "Avec un thème en blocs, ajoutez le bloc « Informations produit QRavate » au modèle Produit."
+msgid "With a block theme too, the information shows on its own. To choose where it appears, add the “QRavate product information” block to the single product template."
+msgstr "Avec un thème en blocs aussi, les informations s’affichent d’elles-mêmes. Pour choisir leur emplacement, ajoutez le bloc « Informations produit QRavate » au modèle Produit."
 
 #: includes/admin/class-settings.php:57
 msgid "Position (classic themes)"

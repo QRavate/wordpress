@@ -164,7 +164,7 @@ msgid "Nothing (use the QRavate block in your theme instead)"
 msgstr ""
 
 #: includes/admin/class-settings.php:54
-msgid "With a block theme, add the “QRavate product information” block to the single product template."
+msgid "With a block theme too, the information shows on its own. To choose where it appears, add the “QRavate product information” block to the single product template."
 msgstr ""
 
 #: includes/admin/class-settings.php:57

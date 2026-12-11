@@ -70,6 +70,10 @@ final class Sync {
 			return;
 		}
 		$response = Api_Client::request( 'PUT', '/products/' . $item['gtin'], $item );
+		// Store disconnected meanwhile (token revoked or expired): nothing to retry, the admin is told in the settings.
+		if ( is_wp_error( $response ) && in_array( $response->get_error_code(), array( 'qravate_not_connected', 'qravate_no_token' ), true ) ) {
+			return;
+		}
 		if ( is_wp_error( $response ) || ! isset( $response['body']['data']['gtin'] ) ) {
 			if ( ! is_wp_error( $response ) && $response['status'] >= 400 && $response['status'] < 500 && 401 !== $response['status'] && 429 !== $response['status'] ) {
 				Product_Meta::fail( $product, 'error', Api_Client::error_message( $response ) );
