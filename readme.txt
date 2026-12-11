@@ -4,7 +4,7 @@ Tags: woocommerce, gs1, qr code, e-label, wine
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,11 @@ No. The product page address is the default link when the QR code is created; af
 Not yet: this version syncs a WooCommerce catalogue. A block for WordPress sites without a store is planned.
 
 == Changelog ==
+
+= 0.1.1 =
+* Fix: the GS1 QR column of the products list was too narrow to read.
+* Fix: a product saved while the store is disconnected no longer leaves a failed background task.
+* The settings now explain that, with a block theme, the product information shows on its own.
 
 = 0.1.0 =
 * First version: connection, catalogue sync, product statuses and QR download, e-label on the product page.
