@@ -68,6 +68,7 @@ Not yet: this version syncs a WooCommerce catalogue. A block for WordPress sites
 * Fix: the GS1 QR column of the products list was too narrow to read.
 * Fix: a product saved while the store is disconnected no longer leaves a failed background task.
 * The settings now explain that, with a block theme, the product information shows on its own.
+* Fix: in French, the e-label link and the block placeholder showed in English.
 
 = 0.1.0 =
 * First version: connection, catalogue sync, product statuses and QR download, e-label on the product page.
