@@ -1,5 +1,5 @@
 === QRavate – GS1 QR Codes & Wine E-labels ===
-Contributors: qravate
+Contributors: qravatehq
 Tags: woocommerce, gs1, qr code, e-label, wine
 Requires at least: 6.5
 Tested up to: 7.2
