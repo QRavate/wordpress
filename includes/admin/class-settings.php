@@ -88,7 +88,8 @@ class Settings extends \WC_Integration {
 				echo '<p>' . esc_html__( 'Sync is paused: see the notice above.', 'qravate' ) . '</p></div>';
 				return;
 			}
-			echo '<p>' . esc_html__( 'Connect your store to your QRavate account: you sign in to QRavate (or create a free account) and choose the workspace. No key to copy, and nothing else than your products leaves your store.', 'qravate' ) . '</p>';
+			echo '<p>' . esc_html__( 'Connect your store to your QRavate account: you sign in to QRavate (or create a free account) and choose the workspace. No key to copy.', 'qravate' ) . '</p>';
+			echo '<p>' . esc_html__( 'What is sent to QRavate: for each product or variation with a GTIN, its GTIN, name, main image address and product page address; when connecting, the address of your site and of its admin page; with every call, the language of your admin and the versions of the plugin, WordPress and WooCommerce. No customer, order, visitor or payment data is ever sent.', 'qravate' ) . '</p>';
 			self::post_button( 'qravate_connect', Connection::REVOKED === $state ? __( 'Connect again', 'qravate' ) : __( 'Connect to QRavate', 'qravate' ), 'button-primary' );
 			echo '</div>';
 			return;
