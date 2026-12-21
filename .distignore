@@ -3,6 +3,7 @@
 /bin
 /tests
 /vendor
+/languages
 /node_modules
 .distignore
 .editorconfig

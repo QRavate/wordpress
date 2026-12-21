@@ -10,6 +10,7 @@ namespace QRavate\Admin;
 
 use QRavate\Connection;
 use QRavate\Oauth;
+use QRavate\Plugin;
 use QRavate\Product_Meta;
 use QRavate\Sync;
 
@@ -181,6 +182,10 @@ final class Actions {
 			}
 		} elseif ( isset( $messages[ $msg ] ) ) {
 			printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $messages[ $msg ][0] ), esc_html( $messages[ $msg ][1] ) );
+		}
+		// Lasting states: only on the Plugins, WooCommerce settings and Products screens, not across the whole admin.
+		if ( ! Plugin::is_screen( array( 'plugins', 'woocommerce_page_wc-settings', 'edit-product', 'product' ) ) ) {
+			return;
 		}
 		$state = Connection::state();
 		if ( Connection::SITE_MOVED === $state ) {
