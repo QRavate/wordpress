@@ -1,6 +1,6 @@
 # QRavate for WordPress and WooCommerce
 
-A GS1 Digital Link QR code for every WooCommerce product with a GTIN, created from your catalogue, and the wine e-label on your product pages. The plugin connects the store to [QRavate](https://www.qravate.com) with OAuth (scope `products:sync`): no key to copy, and nothing but the products leaves the store.
+A GS1 Digital Link QR code for every WooCommerce product with a GTIN, created from your catalogue, and the wine e-label on your product pages. The plugin connects the store to [QRavate](https://www.qravate.com) with OAuth (scope `products:sync`): no key to copy. It sends the products with a GTIN, the site and admin addresses when connecting, and the admin language and software versions with each call; never customer, order or payment data.
 
 - Reads WooCommerce's native “GTIN, UPC, EAN, or ISBN” field (WooCommerce 9.2+), on products and variations.
 - First sync from the settings page, in batches of 50 (does not depend on WP-Cron); then each saved product is sent in the background (Action Scheduler); statuses are read back daily.
@@ -32,7 +32,7 @@ End-to-end tests (browser, against a local QRavate) live with QRavate's own test
 
 ## Translations
 
-Source strings are in English. The French translation is shipped in `languages/` until it is available on translate.wordpress.org. After changing strings: `wp i18n make-pot . languages/qravate.pot --exclude=dist,tests,bin,vendor`, update `languages/qravate-fr_FR.po`, then `wp i18n make-mo languages/` and `wp i18n make-json languages/qravate-fr_FR.po languages/`.
+Source strings are in English. Translations are delivered by translate.wordpress.org and are not bundled in the distributed plugin; `languages/` keeps the template and the French translation to import there. After changing strings: `wp i18n make-pot . languages/qravate.pot --exclude=dist,tests,bin,vendor`, then update `languages/qravate-fr_FR.po`.
 
 ## License
 

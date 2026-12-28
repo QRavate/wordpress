@@ -11,15 +11,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-09 14:00+0100\n"
 "POT-Creation-Date: 2026-12-09T13:07:14+00:00\n"
-"Project-Id-Version: QRavate – GS1 QR Codes & Wine E-labels 0.1.0\n"
+"Project-Id-Version: QRavate – Wine E-labels & QR Codes for GS1 Digital Link 0.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/qravate\n"
 "X-Domain: qravate\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: qravate.php:3
-msgid "QRavate – GS1 QR Codes & Wine E-labels"
-msgstr "QRavate – QR codes GS1 et e-étiquettes de vin"
+msgid "QRavate – Wine E-labels & QR Codes for GS1 Digital Link"
+msgstr "QRavate – E-étiquettes de vin et QR codes pour GS1 Digital Link"
 
 #. Plugin URI of the plugin
 #: qravate.php:4
@@ -191,8 +191,12 @@ msgid "Sync is paused: see the notice above."
 msgstr "La synchronisation est en pause : voir le message ci-dessus."
 
 #: includes/admin/class-settings.php:91
-msgid "Connect your store to your QRavate account: you sign in to QRavate (or create a free account) and choose the workspace. No key to copy, and nothing else than your products leaves your store."
-msgstr "Connectez votre boutique à votre compte QRavate : vous vous connectez à QRavate (ou créez un compte gratuit) et choisissez l’espace de travail. Aucune clé à copier, et rien d’autre que vos produits ne quitte votre boutique."
+msgid "Connect your store to your QRavate account: you sign in to QRavate (or create a free account) and choose the workspace. No key to copy."
+msgstr "Connectez votre boutique à votre compte QRavate : vous vous connectez à QRavate (ou créez un compte gratuit) et choisissez l’espace de travail. Aucune clé à copier."
+
+#: includes/admin/class-settings.php:92
+msgid "What is sent to QRavate: for each product or variation with a GTIN, its GTIN, name, main image address and product page address; when connecting, the address of your site and of its admin page; with every call, the language of your admin and the versions of the plugin, WordPress and WooCommerce. No customer, order, visitor or payment data is ever sent."
+msgstr "Ce qui est envoyé à QRavate : pour chaque produit ou variation avec un GTIN, son GTIN, son nom, l’adresse de son image principale et celle de sa page produit ; à la connexion, l’adresse de votre site et de sa page d’administration ; à chaque appel, la langue de votre administration et les versions de l’extension, de WordPress et de WooCommerce. Aucune donnée de client, de commande, de visiteur ou de paiement n’est jamais envoyée."
 
 #: includes/admin/class-settings.php:92
 msgid "Connect to QRavate"

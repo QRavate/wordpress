@@ -18,7 +18,6 @@ final class Plugin {
 	 * Runs on plugins_loaded.
 	 */
 	public static function boot() {
-		load_plugin_textdomain( 'qravate', false, dirname( plugin_basename( QRAVATE_FILE ) ) . '/languages' );
 		Admin\Actions::init();
 		add_action( 'init', array( Frontend\Display::class, 'register_block' ) );
 		if ( ! class_exists( 'WooCommerce' ) ) {
@@ -59,13 +58,24 @@ final class Plugin {
 	 * Notice when WooCommerce is not active.
 	 */
 	public static function woocommerce_missing() {
-		if ( ! current_user_can( 'activate_plugins' ) ) {
+		if ( ! current_user_can( 'activate_plugins' ) || ! self::is_screen( array( 'plugins' ) ) ) {
 			return;
 		}
 		printf(
 			'<div class="notice notice-warning"><p>%s</p></div>',
 			esc_html__( 'QRavate syncs your WooCommerce catalogue: activate WooCommerce (9.2 or later) to use it.', 'qravate' )
 		);
+	}
+
+	/**
+	 * Whether the current admin screen is one of the given screens, so that notices stay on the plugin's own screens.
+	 *
+	 * @param string[] $ids Screen IDs.
+	 * @return bool
+	 */
+	public static function is_screen( array $ids ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		return $screen && in_array( $screen->id, $ids, true );
 	}
 
 	/**
