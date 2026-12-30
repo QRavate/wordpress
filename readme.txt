@@ -77,6 +77,8 @@ Not yet: this version syncs a WooCommerce catalogue. A block for WordPress sites
 = 0.1.3 =
 * The e-label link is aligned with the QR code on the product page of the store.
 * The links of the QRavate box are spaced out on the product screen of the admin.
+* A saved product is sent to QRavate right away, even on a store with few visits.
+* Fix: the daily update of the QR code statuses did not start again after the plugin was deactivated and reactivated.
 * Fix: the plan's name and the plan-limit message could show in the site's language instead of the user's.
 * Tested with WooCommerce 11.4.
 

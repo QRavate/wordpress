@@ -43,6 +43,7 @@ add_action(
 	}
 );
 
+register_activation_hook( __FILE__, array( QRavate\Plugin::class, 'activate' ) );
 register_deactivation_hook( __FILE__, array( QRavate\Plugin::class, 'deactivate' ) );
 
 add_action( 'plugins_loaded', array( QRavate\Plugin::class, 'boot' ) );
