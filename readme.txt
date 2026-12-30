@@ -4,7 +4,7 @@ Tags: woocommerce, gs1, qr code, e-label, wine
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,12 @@ Not yet: this version syncs a WooCommerce catalogue. A block for WordPress sites
 5. Before connecting: what is sent to QRavate, and what never is.
 
 == Changelog ==
+
+= 0.1.3 =
+* The e-label link is aligned with the QR code on the product page of the store.
+* The links of the QRavate box are spaced out on the product screen of the admin.
+* Fix: the plan's name and the plan-limit message could show in the site's language instead of the user's.
+* Tested with WooCommerce 11.4.
 
 = 0.1.2 =
 * The plugin is renamed “QRavate – Wine E-labels & QR Codes for GS1 Digital Link”, and the readme states that QRavate is not affiliated with GS1.

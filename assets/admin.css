@@ -10,3 +10,4 @@
 /* Products list: WooCommerce gives each of its columns a width (fixed table layout); without one, ours collapses. */
 .wp-list-table .column-qravate { width: 11em; }
 .wp-list-table td.column-qravate { white-space: normal; }
+.qravate-product-box .qravate-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }

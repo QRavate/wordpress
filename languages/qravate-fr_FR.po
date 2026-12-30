@@ -11,7 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-09 14:00+0100\n"
 "POT-Creation-Date: 2026-12-09T13:07:14+00:00\n"
-"Project-Id-Version: QRavate – Wine E-labels & QR Codes for GS1 Digital Link 0.1.2\n"
+"Project-Id-Version: QRavate – Wine E-labels & QR Codes for GS1 Digital Link 0.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/qravate\n"
 "X-Domain: qravate\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -205,7 +205,7 @@ msgstr "Connecter à QRavate"
 #. translators: 1: workspace name, 2: plan name.
 #: includes/admin/class-settings.php:101
 #, php-format
-msgid "Connected to the workspace %1$s (plan %2$s)."
+msgid "Connected to the workspace %1$s (%2$s plan)."
 msgstr "Connectée à l’espace de travail %1$s (plan %2$s)."
 
 #. translators: 1: products with a QR code, 2: plan limit, 3: products waiting.

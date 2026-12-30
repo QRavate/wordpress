@@ -190,7 +190,7 @@ final class Product_Ui {
 			$links[] = sprintf( '<a href="%s" target="_blank" rel="noopener">%s</a>', esc_url( $manage ), esc_html__( 'Manage in QRavate', 'qravate' ) );
 		}
 		if ( $links ) {
-			echo '<p>' . implode( ' ', $links ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each link escaped above.
+			echo '<p class="qravate-links">' . implode( ' ', $links ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each link escaped above.
 		}
 	}
 

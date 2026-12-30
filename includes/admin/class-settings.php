@@ -10,6 +10,7 @@ namespace QRavate\Admin;
 use QRavate\Api_Client;
 use QRavate\Catalog;
 use QRavate\Connection;
+use QRavate\Sync;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -94,12 +95,17 @@ class Settings extends \WC_Integration {
 			echo '</div>';
 			return;
 		}
+		// Read by a background task, the plan's name is in the site's language: read again in this user's.
+		$locale = get_user_locale();
+		if ( ! empty( $data['account'] ) && ( ! isset( $data['account_locale'] ) || $locale !== $data['account_locale'] ) && Sync::refresh_account() ) {
+			$data = Connection::data();
+		}
 		$account = isset( $data['account'] ) && is_array( $data['account'] ) ? $data['account'] : array();
 		$total   = Catalog::count();
 		echo '<p class="qravate-status"><span class="qravate-dot is-active"></span>';
 		printf(
 			/* translators: 1: workspace name, 2: plan name. */
-			esc_html__( 'Connected to the workspace %1$s (plan %2$s).', 'qravate' ),
+			esc_html__( 'Connected to the workspace %1$s (%2$s plan).', 'qravate' ),
 			'<strong>' . esc_html( isset( $account['workspace']['name'] ) ? $account['workspace']['name'] : '—' ) . '</strong>',
 			esc_html( isset( $account['workspace']['plan'] ) ? $account['workspace']['plan'] : '—' )
 		);
@@ -120,7 +126,9 @@ class Settings extends \WC_Integration {
 		$products = isset( $account['products'] ) ? $account['products'] : null;
 		$full     = $products && (int) $products['waiting'] > 0 && (int) $products['used'] >= (int) $products['limit'];
 		if ( ! empty( $data['quota'] ) || $full ) {
-			$message = ! empty( $data['quota']['message'] )
+			// QRavate's message, unless it was stored in another language than this user's.
+			$translated = isset( $data['quota']['locale'] ) && $locale === $data['quota']['locale'];
+			$message    = ! empty( $data['quota']['message'] ) && ( $translated || ! $products )
 				? $data['quota']['message']
 				/* translators: %s: number of products waiting for a QR code. */
 				: sprintf( _n( 'Your plan’s limit is reached: %s product is waiting for its QR code.', 'Your plan’s limit is reached: %s products are waiting for their QR code.', (int) $products['waiting'], 'qravate' ), number_format_i18n( (int) $products['waiting'] ) );
