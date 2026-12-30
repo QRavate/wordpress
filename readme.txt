@@ -4,7 +4,7 @@ Tags: woocommerce, gs1, qr code, e-label, wine
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ A GS1 Digital Link QR code for every WooCommerce product with a GTIN, and the wi
 
 == Description ==
 
-Your catalogue is already in WooCommerce, with its barcodes. QRavate uses them: every product and variation with a GTIN gets its **GS1 Digital Link QR code**, with no spreadsheet and no typing, and your product pages show the link to the product's **e-label** (ingredients and nutrition).
+Your catalogue is already in WooCommerce, with its barcodes. QRavate uses them: every product and variation with a GTIN gets its **[GS1 Digital Link](https://www.qravate.com/en/gs1-digital-link) QR code**, with no spreadsheet and no typing, and your product pages show the link to the product's **[wine e-label](https://www.qravate.com/en/wine-e-label)** (ingredients and nutrition).
 
 * **The GTIN you already have**: the “GTIN, UPC, EAN, or ISBN” field of WooCommerce (9.2 and later), on products and variations. Nothing more to type.
 * **Synced when you save**: a new or updated product is sent to QRavate in the background.
@@ -25,20 +25,26 @@ QRavate is the reference: deleting a product in WooCommerce changes nothing in Q
 
 GS1 and GS1 Digital Link are trademarks of GS1 AISBL. QRavate is not affiliated with or endorsed by GS1: the plugin creates QR codes that follow the public GS1 Digital Link standard.
 
+= Learn more =
+
+* [QRavate for WooCommerce](https://www.qravate.com/en/integrations/woocommerce): what the plugin does, step by step.
+* [Choosing where a GS1 QR code leads](https://www.qravate.com/en/help/gs1-links).
+* [Creating a wine e-label](https://www.qravate.com/en/help/e-label-create).
+
 = Copies of your site =
 
 If the site's address changes (staging copy, migration), sync pauses and the plugin asks whether this is the same store or a copy. A copy is disconnected locally, without affecting the real store.
 
 == External services ==
 
-This plugin connects your store to **QRavate** (https://www.qravate.com), the service that creates and hosts the QR codes and e-labels. It is required: without it the plugin does nothing.
+This plugin connects your store to **[QRavate](https://www.qravate.com/en)**, the service that creates and hosts the QR codes and e-labels. It is required: without it the plugin does nothing.
 
 * **When**: when you connect the store (once), when you sync the catalogue from the settings, when you create or update a product that has a GTIN, once a day to read back the statuses of your QR codes, and when a QR code image is needed in the admin.
 * **What is sent**: for each product or variation with a GTIN, its GTIN, its name, the address of its main image and the address of its product page. When connecting: the address of your site and of its admin page (to come back after signing in). With every call: the language of your admin, and the versions of the plugin, WordPress and WooCommerce.
 * **What is never sent**: no customer, order, visitor or payment data.
 * **Where**: to www.qravate.com, hosted on Cloudflare's network.
 
-QRavate's terms of service: https://www.qravate.com/en/legal/terms — privacy policy: https://www.qravate.com/en/legal/privacy
+QRavate's [terms of service](https://www.qravate.com/en/legal/terms) and [privacy policy](https://www.qravate.com/en/legal/privacy).
 
 == Installation ==
 
@@ -50,7 +56,7 @@ QRavate's terms of service: https://www.qravate.com/en/legal/terms — privacy p
 
 = Is the plugin free? =
 
-Yes. It connects to every QRavate plan, Free included. The plan sets the number of products with a GS1 QR code; beyond it, products wait in your QRavate catalogue and the plugin tells you.
+Yes. It connects to every QRavate plan, Free included. The [plan](https://www.qravate.com/en/pricing) sets the number of products with a GS1 QR code; beyond it, products wait in your QRavate catalogue and the plugin tells you.
 
 = Which products are synced? =
 
@@ -73,6 +79,9 @@ Not yet: this version syncs a WooCommerce catalogue. A block for WordPress sites
 5. Before connecting: what is sent to QRavate, and what never is.
 
 == Changelog ==
+
+= 0.1.4 =
+* The description links to the QRavate guides, terms and privacy policy. No change in the plugin itself.
 
 = 0.1.3 =
 * The e-label link is aligned with the QR code on the product page of the store.
