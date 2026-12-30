@@ -27,6 +27,7 @@ final class Plugin {
 		add_filter( 'woocommerce_integrations', array( self::class, 'add_integration' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( QRAVATE_FILE ), array( self::class, 'action_links' ) );
 		Sync::init();
+		Runner::init();
 		Admin\Settings::init();
 		Admin\Product_Ui::init();
 		Frontend\Display::init();
@@ -76,6 +77,15 @@ final class Plugin {
 	public static function is_screen( array $ids ) {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		return $screen && in_array( $screen->id, $ids, true );
+	}
+
+	/**
+	 * Activation: the daily read-back, removed by a deactivation, starts again if the store is still connected.
+	 */
+	public static function activate() {
+		if ( Connection::is_active() ) {
+			Sync::schedule_read();
+		}
 	}
 
 	/**

@@ -39,7 +39,8 @@ final class Sync {
 	}
 
 	/**
-	 * A product was created or updated in WooCommerce: send it in the background, once even if saved several times.
+	 * A product was created or updated in WooCommerce: send it in the background as soon as this request ends, once even
+	 * if saved several times. Only a pending action counts: a save made while the product is being sent needs another one.
 	 *
 	 * @param int $product_id Product or variation ID.
 	 */
@@ -47,10 +48,21 @@ final class Sync {
 		if ( ! Connection::is_active() || ! function_exists( 'as_enqueue_async_action' ) ) {
 			return;
 		}
-		$args = array( (int) $product_id );
-		if ( ! as_has_scheduled_action( self::ACTION_PRODUCT, $args, self::GROUP ) ) {
+		$args    = array( (int) $product_id );
+		$pending = as_get_scheduled_actions(
+			array(
+				'hook'     => self::ACTION_PRODUCT,
+				'args'     => $args,
+				'group'    => self::GROUP,
+				'status'   => \ActionScheduler_Store::STATUS_PENDING,
+				'per_page' => 1,
+			),
+			'ids'
+		);
+		if ( ! $pending ) {
 			as_enqueue_async_action( self::ACTION_PRODUCT, $args, self::GROUP );
 		}
+		Runner::ask();
 	}
 
 	/**
@@ -294,6 +306,7 @@ final class Sync {
 			if ( ! as_has_scheduled_action( self::ACTION_IMAGE, $args, self::GROUP ) ) {
 				as_enqueue_async_action( self::ACTION_IMAGE, $args, self::GROUP );
 			}
+			Runner::ask();
 		}
 	}
 
