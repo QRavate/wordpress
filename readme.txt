@@ -64,6 +64,14 @@ No. The product page address is the default link when the QR code is created; af
 
 Not yet: this version syncs a WooCommerce catalogue. A block for WordPress sites without a store is planned.
 
+== Screenshots ==
+
+1. The product page of the store, with the QR code and the link to the wine e-label.
+2. The products list: the status of each GS1 QR code, next to the GTIN.
+3. A product in the admin: its QR code, ready to download for the label.
+4. The store connected to QRavate, and what the product pages show.
+5. Before connecting: what is sent to QRavate, and what never is.
+
 == Changelog ==
 
 = 0.1.2 =
