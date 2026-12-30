@@ -1,0 +1,28 @@
+name: Deploy to WordPress.org
+
+# Publishes a version tag (e.g. 0.1.2) to the plugin directory: the distributed plugin in trunk/ and tags/, and
+# .wordpress-org/ in assets/. Needs the repository secrets SVN_USERNAME and SVN_PASSWORD.
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag matches the plugin's version
+        run: |
+          grep -qx "Stable tag: $GITHUB_REF_NAME" readme.txt
+          grep -q "Version: *$GITHUB_REF_NAME$" qravate.php
+      - name: Build the distributed plugin
+        run: ./bin/build-zip.sh
+      - uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: qravate
+          BUILD_DIR: dist/qravate
