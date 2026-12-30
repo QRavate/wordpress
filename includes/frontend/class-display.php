@@ -46,9 +46,12 @@ final class Display {
 	}
 
 	/**
-	 * Block for block themes (single product template). Dynamic: rendered by PHP.
+	 * Block for block themes (single product template), and the style of the product information. Dynamic: rendered by PHP.
 	 */
 	public static function register_block() {
+		wp_register_style( 'qravate', QRAVATE_URL . 'assets/frontend.css', array(), QRAVATE_VERSION );
+		// Small enough for WordPress to print it in the page instead of loading a file.
+		wp_style_add_data( 'qravate', 'path', QRAVATE_DIR . 'assets/frontend.css' );
 		register_block_type( QRAVATE_DIR . 'blocks/product-info' );
 	}
 
@@ -82,7 +85,12 @@ final class Display {
 		foreach ( $items as $item ) {
 			$html .= self::item( $item, $display, $product->is_type( 'variable' ) );
 		}
-		return '' === $html ? '' : '<div class="qravate-product-info">' . $html . '</div>';
+		if ( '' === $html ) {
+			return '';
+		}
+		// Only on the pages that show the information.
+		wp_enqueue_style( 'qravate' );
+		return '<div class="qravate-product-info">' . $html . '</div>';
 	}
 
 	/**

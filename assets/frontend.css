@@ -1,0 +1,2 @@
+.qravate-item { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.qravate-item .qravate-qr { flex: none; width: 120px; height: 120px; }

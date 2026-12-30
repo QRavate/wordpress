@@ -247,7 +247,12 @@ final class Sync {
 		if ( is_wp_error( $response ) || 200 !== $response['status'] ) {
 			return null;
 		}
-		Connection::update( array( 'account' => $response['body']['data'] ) );
+		Connection::update(
+			array(
+				'account'        => $response['body']['data'],
+				'account_locale' => get_user_locale(),
+			)
+		);
 		return $response['body']['data'];
 	}
 
@@ -299,7 +304,7 @@ final class Sync {
 	 */
 	private static function remember_quota( array $body ) {
 		if ( isset( $body['quota'] ) && is_array( $body['quota'] ) ) {
-			Connection::update( array( 'quota' => $body['quota'] ) );
+			Connection::update( array( 'quota' => $body['quota'] + array( 'locale' => get_user_locale() ) ) );
 		}
 	}
 
