@@ -12,23 +12,14 @@ Integrations API used by the plugin: [OpenAPI specification](https://github.com/
 
 ## Development
 
-Requirements: Docker. The store runs next to a local QRavate (port 8710).
+Requirements: Docker.
 
 ```sh
-docker compose up -d
-./bin/dev-setup.sh                         # WordPress, WooCommerce, the plugin and test products
 docker compose run --rm tools composer install
-docker compose run --rm tools vendor/bin/phpcs
-docker compose run --rm tools vendor/bin/phpunit
-./bin/build-zip.sh                          # dist/qravate: the plugin as published on wordpress.org
-docker compose down
+docker compose run --rm tools vendor/bin/phpcs     # coding standards
+docker compose run --rm tools vendor/bin/phpunit   # unit tests
+./bin/build-zip.sh                                 # dist/qravate: the plugin as published on wordpress.org
 ```
-
-- The store is at `http://boutique.test:8720` (QRavate accepts it as a product page; add `127.0.0.1 boutique.test` to your hosts file), the admin at `http://localhost:8720/wp-admin` (admin / admin): OAuth only allows an HTTP return address on the machine itself.
-- Inside the WordPress container, a relay forwards `localhost:8710` to QRavate on the host, so that the server and the browser use the same address.
-- `QRAVATE_BASE_URL` (wp-config.php) points the plugin to another QRavate than production. It is a development constant, never a setting.
-
-End-to-end tests (browser, against a local QRavate) live with QRavate's own test suite.
 
 ## Translations
 

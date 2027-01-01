@@ -3,8 +3,7 @@
 # no GTIN). Run once after `docker compose up -d`.
 set -eu
 cd "$(dirname "$0")/.."
-# The store is at boutique.test (QRavate accepts it as a product page, not localhost); the admin stays at localhost
-# (OAuth only allows an HTTP return address on the machine itself).
+# The store and its admin have different addresses: OAuth only allows an HTTP return address on the machine itself.
 SITE_URL="${SITE_URL:-http://boutique.test:8720}"
 ADMIN_URL="${ADMIN_URL:-http://localhost:8720}"
 wp() { docker compose run --rm -T cli php -d memory_limit=512M /usr/local/bin/wp "$@" < /dev/null; }
